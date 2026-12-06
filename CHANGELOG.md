@@ -7,15 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
+Before 1.0 a minor version may break: read the first line of *Changed*.
+
 ### Changed
 
-- `WpRocketServiceProvider` is now `final` (CONV-08). This is a restriction of the API for anyone who extended it: a class that is not an extension point can no longer be subclassed; compose it instead
+- **BREAKING**: `WpRocketServiceProvider` is now `final` (CONV-08). A class that is not an extension point can no longer be subclassed: compose it instead
 - The architecture rules (`tests/Arch.php`) now run as the `Architecture` suite of `phpunit.xml.dist`.
 - PHPStan runs at level 10 (was 5). `illuminate/contracts`, which already came with `illuminate/support`, is now a direct requirement. A container that binds `config` to anything else than a configuration repository now throws `BindingResolutionException`.
 
 ### Fixed
 
-- Development only: `antecedent/patchwork` is required at commit `d588654` of its `master` branch (antecedent/patchwork#235), aliased as 2.2.6, so that Pest mutants are no longer counted as caught when tests hang. This pin is temporary until the next Patchwork release
+- Development only: `antecedent/patchwork` 2.2.6 is required, the release that fixes directory iteration under Pest's stream wrapper (antecedent/patchwork#235), so that Pest mutants are no longer counted as caught when tests hang
 
 ## [0.1.0] - 2026-10-28
 
